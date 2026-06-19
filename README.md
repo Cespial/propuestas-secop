@@ -79,7 +79,7 @@ El plugin cubre el ciclo completo de captura, no solo la redacción. La regla de
 ╚════════════════════════════════════════════════════════════════╝
           ▼
    ┌─────────────┐
-   │  pp-cierre  │  F4 · 7 capas QA · PDF/A · matriz Excel · ZIP · checklist envío SECOP II
+   │  pp-cierre  │  F4 · 7 capas QA · PDF/A diseño + Word formal · matriz Excel · ZIP · checklist SECOP II
    └──────┬──────┘
           ▼
    pp-subsanacion   (post-envío: responde subsanaciones, observa el informe)
@@ -126,7 +126,7 @@ Si `pp-elegibilidad` da **NO-GO**, el pipeline se detiene con la causal concreta
 | 8 | `pp-pulido` | F3 | QA editor jefe (capa 3): cifras canónicas, voz, frases prohibidas + lente de causal de rechazo |
 | 9 | `pp-triangulacion` | F3 | verificación adversarial de datos, conclusiones y vigencia normativa |
 | 9b | `pp-red-team` | F3 | evaluador hostil que busca causales de rechazo; veredicto enviable / causal abierta |
-| 10 | `pp-cierre` | F4 | 7 capas de QA, PDF/A, matriz Excel final, ZIP de entregables, checklist pre-envío SECOP II, resumen |
+| 10 | `pp-cierre` | F4 | 7 capas de QA, **doble entregable** (PDF/A de diseño + Word formal Arial/justificado/foliado), matriz Excel final, ZIP, checklist pre-envío SECOP II, resumen |
 
 ### Ciclo extendido
 
@@ -163,7 +163,8 @@ Si `pp-elegibilidad` da **NO-GO**, el pipeline se detiene con la causal concreta
 - `estilo.md`, `checklist-pre-envio.md`, `matriz-auditoria-bloques.md`.
 - `economia-aiu-impuestos.md`, `puntaje-formulas.md`, `causales-rechazo.md`.
 - `experiencia-habilitante.md`, `anexos-catalogo.md`, `subsanacion-observaciones.md`, `fuentes-oportunidades.md`.
-- `templates/` — `styles.css`, `assemble.py`, `build_pdf.py`, `generar_matriz_cumplimiento.py`.
+- `templates/` — `styles.css`, `assemble.py`, `build_pdf.py` (PDF de diseño), `build_docx.py` (Word formal), `generar_matriz_cumplimiento.py`.
+- `docx-convention.md` — convención del **Word formal** (Arial, justificado, interlineado 1.5, portada, TOC, encabezado/pie con foliado) y cómo adaptarla a lo que exija el pliego.
 
 ---
 

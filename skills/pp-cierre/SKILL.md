@@ -27,12 +27,17 @@ Es el paso final del pipeline. Corre **solo** cuando la propuesta ya está trian
 - `03-matriz/06_MATRIZ_AUDITORIA.md` — mapeo requisito→sección y estados.
 - `02-investigacion/15_QA_EDITORIAL_CAPA3.md`, `16_TRIANGULACION.md` — hallazgos pendientes.
 - `references/checklist-pre-envio.md` — checklist final SECOP II.
-- `scripts/build_pdf.py`, `scripts/generar_matriz_cumplimiento.py`.
+- `scripts/build_pdf.py`, `scripts/build_docx.py`, `scripts/generar_matriz_cumplimiento.py`.
+- `references/docx-convention.md` — convención del Word formal (Arial, justificado, foliado).
 
 ## Salidas que ESCRIBE
 
-- `out/Propuesta_<id>.pdf` — PDF final, objetivo PDF/A-1b.
-- `out/Propuesta_<id>.docx` — solo si el pliego exige formato editable.
+Por defecto se entregan **DOS** versiones del documento técnico (decisión de producto):
+
+- `out/Propuesta_<id>.pdf` — **PDF de diseño** (branded, diagramas SVG), objetivo PDF/A-1b.
+- `out/Propuesta_<id>.docx` — **Word formal** (Arial, justificado, interlineado 1.5, portada,
+  tabla de contenido, encabezado/pie con foliado). Es el entregable editable. Siempre se genera,
+  salvo que el pliego prohíba expresamente el formato editable.
 - `03-matriz/Matriz_Cumplimiento_<id>.xlsx` — matriz regenerada con mapeo definitivo.
 - `out/<slug>.zip` — paquete de entregables cliente-facing.
 - `out/SHA256SUMS.txt` — sumas de los archivos finales.
@@ -42,7 +47,7 @@ Es el paso final del pipeline. Corre **solo** cuando la propuesta ya está trian
 ## Subagentes / skills / workflows que invoca
 
 - Workflow `workflows/qa-multicapa.js` — corre las 7 capas de QA (PLAYBOOK §6).
-- Skill `pdf-deliverable` — QA visual del PDF página por página (delegado, obligatorio).
+- Skill `pdf-deliverable` — QA visual página por página del PDF **y del DOCX** (delegado, obligatorio).
 
 ---
 
@@ -74,9 +79,11 @@ Antes de generar cualquier entregable:
 grep -rn "\[VERIFICAR\]" "<WORKSPACE>/04-propuesta/" || echo "Sin [VERIFICAR] pendientes"
 ```
 
-## 3. Build PDF + QA visual
+## 3. Build de los DOS entregables + QA visual
 
-Construye el PDF desde el HTML maestro con Playwright Chromium (formato Letter, márgenes por CSS):
+Ambos se generan desde el **mismo HTML maestro ensamblado**, así no hay divergencia de contenido.
+
+**(a) PDF de diseño** — Playwright Chromium (formato Letter, márgenes por CSS):
 
 ```bash
 python3 "<WORKSPACE>/scripts/build_pdf.py" \
@@ -84,12 +91,32 @@ python3 "<WORKSPACE>/scripts/build_pdf.py" \
   "<WORKSPACE>/out/Propuesta_<id>.pdf"
 ```
 
-- **Delega el QA visual en la skill `pdf-deliverable`**: revisión página por página de
-  overflows, ghost lines, viudas/huérfanas, typos, fechas, foliación y consistencia visual.
-  No declares el PDF listo sin esa pasada.
-- Objetivo **PDF/A-1b** para carga en SECOP II. Si el pliego exige DOCX editable, genera
-  además `out/Propuesta_<id>.docx`.
-- Si el QA visual encuentra defectos: corrige en `sections/`, reensambla y reconstruye.
+**(b) Word formal** — `build_docx.py` (Arial, justificado, portada, TOC, encabezado/pie con
+foliado). Pásale un `meta.json` con los datos del proceso para portada/encabezado/pie:
+
+```bash
+python3 "<WORKSPACE>/scripts/build_docx.py" \
+  "<WORKSPACE>/04-propuesta/Propuesta_<id>.html" \
+  "<WORKSPACE>/out/Propuesta_<id>.docx" \
+  --meta "<WORKSPACE>/04-propuesta/meta.json" \
+  --css  "<WORKSPACE>/04-propuesta/styles.css"
+```
+
+`meta.json`: `entidad`, `proceso`, `objeto`, `proponente` (del proponente que fijó
+`pp-proponente` en `ESTADO.md`), `ciudad`, `fecha`, `confidencial`, `logo` (opcional).
+La convención de formato y cómo sobreescribirla por exigencia del pliego están en
+`references/docx-convention.md`. Si el pliego exige fuente/tamaño/interlineado distintos
+(p. ej. Times 12 o A4), ajústalos ahí antes de construir.
+
+- **Delega el QA visual en la skill `pdf-deliverable`** para **ambos** archivos: revisión
+  página por página de overflows, viudas/huérfanas, typos, fechas, foliación, que el cuerpo
+  vaya **justificado** y en **Arial**, que portada/TOC/encabezado/pie estén correctos, y que
+  **toda figura del PDF aparezca también en el DOCX** (no como placeholder). No declares
+  ningún archivo listo sin esa pasada.
+- Tras abrir el DOCX en Word, **actualizar los campos** (TOC y «Página X de Y») con `Ctrl+E`
+  → o clic derecho → Actualizar campos. El documento ya pide la actualización al abrir.
+- Objetivo **PDF/A-1b** para el PDF cargado a SECOP II.
+- Si el QA visual encuentra defectos: corrige en `sections/`, reensambla y reconstruye **los dos**.
 
 ## 4. Matriz de cumplimiento final (Excel)
 
@@ -128,7 +155,7 @@ cd "<WORKSPACE>/out" && zip -j "<slug>.zip" \
 
 - **NUNCA** incluyas dossiers internos: `02-investigacion/*`, dossier de competidores,
   inteligencia del decisor, notas de estrategia (SPEC §6 confidencialidad).
-- Solo PDF, DOCX (si aplica), matriz Excel y los anexos exigidos por el pliego.
+- Solo PDF (diseño), DOCX (Word formal), matriz Excel y los anexos exigidos por el pliego.
 - Naming con la fecha del deadline (`YYYY-MM-DD`) en el `<slug>` si ayuda a versionar.
 
 ## 7. Sumas SHA-256

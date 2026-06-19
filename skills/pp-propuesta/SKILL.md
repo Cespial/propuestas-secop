@@ -92,10 +92,20 @@ Permite paralelizar sin conflictos y regenerar el PDF en segundos:
 
 ```bash
 # styles.css ya copiado por el orquestador; reajusta la paleta a la del plan editorial
-# (los scripts assemble.py y build_pdf.py viven en <WORKSPACE>/scripts/)
-ls "<WORKSPACE>/scripts/"{assemble.py,build_pdf.py}
+# (los scripts assemble.py, build_pdf.py y build_docx.py viven en <WORKSPACE>/scripts/)
+ls "<WORKSPACE>/scripts/"{assemble.py,build_pdf.py,build_docx.py}
 ls "<WORKSPACE>/04-propuesta/styles.css"
 ```
+
+> **Doble entregable.** El mismo HTML maestro produce DOS salidas en F4 (`pp-cierre`): el
+> **PDF de diseño** (`build_pdf.py`) y el **Word formal** (`build_docx.py`, Arial/justificado/
+> foliado — ver `references/docx-convention.md`). Para que el Word mapee bien, **escribe HTML
+> semántico**: títulos con `<h2>/<h3>`, párrafos en `<p>`, listas en `<ul>/<ol>`, tablas reales
+> con `<th>` en la cabecera (y `data-caption` para la leyenda), evidencias con `.callout`/
+> `.evidence`, métricas con `.kpi`, y diagramas como `<svg>` autocontenido (sin `<img>`). No
+> metas contenido sustantivo dentro de imágenes: lo que quede solo en el diseño no llega al Word.
+> Crea también `04-propuesta/meta.json` (entidad, proceso, objeto, proponente del `ESTADO.md`,
+> ciudad, fecha, confidencial) para la portada/encabezado/pie del DOCX.
 
 Crea `04-propuesta/Propuesta_<id>.html`: un `<section class="page" id="sNN-slug">` por
 página, en el orden del índice, cada una con un comentario `<!-- [REDACTAR: ...] -->`

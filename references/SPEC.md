@@ -31,13 +31,15 @@ Cada convocatoria vive en una carpeta de proceso. Estructura canónica (PLAYBOOK
 ├── 03-matriz/                   # matriz de auditoría + matriz de cumplimiento (md + xlsx)
 ├── 04-propuesta/
 │   ├── Propuesta_<id>.html      # HTML maestro (esqueleto con <section id="sNN-slug">)
-│   ├── Propuesta_<id>.pdf        # salida final
+│   ├── Propuesta_<id>.pdf        # salida de diseño (branded, build_pdf.py)
+│   ├── Propuesta_<id>.docx       # salida Word formal (Arial/justificado/foliado, build_docx.py)
+│   ├── meta.json                # datos del proceso para portada/encabezado/pie del DOCX
 │   ├── sections/                # un archivo por sección: sNN-slug.html (inner HTML)
 │   ├── assets/diagramas/        # SVGs DNN_slug.svg
 │   └── styles.css               # copiado de references/templates/styles.css y ajustado
 ├── 05-anexos/                   # CVs, certificados, RUP, EEFF, garantías, cartas, manifestaciones
 │   └── firmar/                  # documentos que requieren firma física/humana
-├── scripts/                     # assemble.py, build_pdf.py, generar_matriz_*.py (de templates/)
+├── scripts/                     # assemble.py, build_pdf.py, build_docx.py, generar_matriz_*.py (de templates/)
 ├── out/                         # entregables finales: PDF, DOCX, ZIP
 └── README.md                    # mapa maestro: tesis vigente, decisiones P0, riesgos
 ```
@@ -72,7 +74,7 @@ sin acentos, sin espacios → guion bajo. Ejemplo: `<entidad>_<id-proceso>`.
 | 8 | F3 — pulido | `pp-pulido` | propuesta ensamblada | `02-investigacion/15_QA_EDITORIAL_CAPA3.md` + correcciones (incluye lente de causal de rechazo) |
 | 9 | F3 — triangulación | `pp-triangulacion` | propuesta + dossiers | `02-investigacion/16_TRIANGULACION.md` (datos + conclusiones + vigencia normativa) |
 | 9b | F3 — red-team | `pp-red-team` | propuesta + pliego + causales | `02-investigacion/17_RED_TEAM.md` (evaluador hostil: ¿nos rechazan? veredicto enviable/causal abierta) |
-| 10 | F4 — cierre | `pp-cierre` | propuesta final | `out/` (PDF/A + ZIP) + checklist pre-envío + resumen WhatsApp |
+| 10 | F4 — cierre | `pp-cierre` | propuesta final | `out/` (PDF/A de diseño + DOCX Word formal + ZIP) + checklist pre-envío + resumen WhatsApp |
 
 Las skills son invocables sueltas o vía el orquestador. Cada una **lee `00-estado/ESTADO.md`
 al empezar y lo actualiza al terminar** (fase, hallazgos P0, próximo paso).
@@ -149,7 +151,9 @@ Los workflows pueden usar estos tipos vía `agentType`. Cada prompt es autoconte
 | `fuentes-oportunidades.md` | portales de oportunidades y criterios de match | radar |
 | `templates/styles.css` | design system institucional (componentes .lead/.callout/.kpi/...) | propuesta |
 | `templates/assemble.py` | ensamblador de secciones HTML | propuesta, cierre |
-| `templates/build_pdf.py` | render HTML → PDF (Playwright, Letter) | cierre |
+| `templates/build_pdf.py` | render HTML → PDF de diseño (Playwright, Letter) | cierre |
+| `templates/build_docx.py` | render HTML → Word formal (Arial/justificado/portada/TOC/foliado) | cierre |
+| `docx-convention.md` | convención del Word formal y cómo adaptarla al pliego | cierre |
 | `templates/generar_matriz_cumplimiento.template.py` | plantilla de generador openpyxl multi-hoja (sin datos de proceso/empresa hardcodeados) | matriz |
 
 `$PLUGIN` en este documento = ruta raíz del plugin instalado. En las skills, resuelve
