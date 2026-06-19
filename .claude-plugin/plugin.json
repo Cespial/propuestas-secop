@@ -1,0 +1,21 @@
+{
+  "name": "propuestas-secop",
+  "version": "1.0.0",
+  "description": "Pipeline SECOP-puro y multi-empresa para presentarse a procesos de contratación estatal colombiana (SECOP II). Selector de proponente (pp-proponente) que elige desde qué empresa del roster y con qué figura —proponente único, consorcio o unión temporal— conviene presentarse; gate de elegibilidad GO/NO-GO, inteligencia competitiva, análisis de perfiles y experiencia (RUP/SMMLV/UNSPSC), matriz de cumplimiento y riesgos del Decreto 1082/2015, producción con flota de redactores, oferta económica con AIU/impuestos, triangulación adversarial, QA multicapa y cierre con empaque para SECOP II.",
+  "author": {
+    "name": "Cristian Espinal",
+    "email": "cristianjosue07@gmail.com"
+  },
+  "keywords": [
+    "secop",
+    "secop-ii",
+    "licitacion",
+    "convocatoria",
+    "contratacion-estatal",
+    "decreto-1082",
+    "rup",
+    "propuesta",
+    "proponente",
+    "colombia-compra-eficiente"
+  ]
+}

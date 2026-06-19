@@ -1,0 +1,18 @@
+{
+  "name": "propuestas-secop",
+  "owner": {
+    "name": "Cristian Espinal",
+    "email": "cristianjosue07@gmail.com"
+  },
+  "metadata": {
+    "description": "Marketplace de un solo plugin: propuestas-secop — pipeline SECOP-puro y multi-empresa para contratación estatal colombiana.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "propuestas-secop",
+      "source": ".",
+      "description": "Pipeline SECOP-puro y multi-empresa para presentarse a procesos de SECOP II: selector de proponente, gate GO/NO-GO, inteligencia, producción y cierre."
+    }
+  ]
+}

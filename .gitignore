@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Build / runtime artifacts del pipeline (no son parte del plugin)
+*.pdf
+*.docx
+*.xlsx
+build/
+dist/
+
+# Roster con datos reales de empresas — NO se versiona en el repo público.
+# Solo se versiona la convención (README) y la plantilla.
+references/roster/*.md
+!references/roster/README.md

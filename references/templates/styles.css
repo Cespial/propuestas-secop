@@ -1,0 +1,529 @@
+/* ===================================================================
+   Propuesta SECOP II · Proponente [EMPRESA]
+   Paleta institucional del proponente (azul + verde académico)
+   con acento neutro (gris carbón) en páginas técnico-tecnológicas.
+   Tipografía: Source Serif Pro (títulos) + Inter (cuerpo) + JetBrains Mono.
+   Layout: Letter, márgenes 2,5 cm, espaciado 1.15.
+   ================================================================== */
+
+:root {
+  /* === Paleta institucional del proponente === */
+  --uec-azul: #003781;            /* primario (encabezados, líneas) */
+  --uec-azul-oscuro: #001E4D;     /* hover / títulos enfáticos */
+  --uec-azul-claro: #E5EBF5;      /* fondos cards de hallazgo */
+  --uec-verde: #1E7A3C;           /* verde académico — acentos pedagógicos */
+  --uec-verde-claro: #E8F4EC;     /* fondos cards de evidencia */
+
+  /* === Acento neutro (capítulos técnicos) === */
+  --tech-dark: #2C2E33;
+  --tech-darkpanel: #3A3D44;
+  --tech-neon: #22D3EE;        /* uso ≤ 5% del documento */
+
+  /* === Neutros === */
+  --paper: #FAF9F7;
+  --ink: #1A1A1A;
+  --ink-muted: #5F5F5B;
+  --ink-soft: #8A8A85;
+  --border: #D9D9D5;
+  --border-soft: #ECECE7;
+  --white: #FFFFFF;
+
+  /* === Tipografías === */
+  --ff-head: 'Source Serif Pro', 'Lora', Georgia, serif;
+  --ff-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --ff-mono: 'JetBrains Mono', 'Menlo', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: #EFEDE7;
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: 10px;
+  line-height: 1.27;
+}
+
+/* === Página Letter === */
+.page {
+  width: 8.5in;
+  background: var(--paper);
+  margin: 0 auto 0.3in;
+  padding: 1in;                    /* márgenes 2,5 cm (vista en pantalla) */
+  display: block;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: visible;
+}
+.page:last-child { page-break-after: auto; }
+
+/* === Página oscura (capítulos técnicos §13, §17 selectivos) === */
+.page-dark {
+  background: var(--tech-dark);
+  color: #E6EDF3;
+}
+.page-dark h1,
+.page-dark h2,
+.page-dark h3,
+.page-dark h4 { color: #F5F5F0; }
+.page-dark .section-num { color: var(--tech-neon); }
+.page-dark .page-footer { border-top-color: var(--tech-darkpanel); color: #B6BCC4; }
+.page-dark p, .page-dark li { color: #D6DBE0; }
+
+/* === Pie de página === */
+.page-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--ff-mono);
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--ink-soft);
+}
+
+/* === Tipografía === */
+h1, h2, h3, h4 {
+  font-family: var(--ff-head);
+  color: var(--uec-azul-oscuro);
+  font-weight: 600;
+  line-height: 1.2;
+}
+h1 { font-size: 30px; letter-spacing: -0.02em; }
+h2 { font-size: 15px; letter-spacing: -0.01em; margin-bottom: 4px; }
+h3 { font-size: 11.5px; margin-bottom: 2px; margin-top: 6px; color: var(--uec-azul); }
+h4 { font-size: 11px; margin-bottom: 2px; color: var(--ink); }
+p { margin-bottom: 3px; font-size: 10.5px; line-height: 1.3; }
+
+.t-label {
+  font-family: var(--ff-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--uec-azul);
+}
+.t-label-muted {
+  font-family: var(--ff-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--ink-muted);
+}
+.t-mono { font-family: var(--ff-mono); font-size: 10px; color: var(--ink); }
+.muted { color: var(--ink-muted); }
+.b { font-weight: 600; color: var(--ink); }
+
+/* === Portada === */
+.cover { padding: 0; display: flex; flex-direction: column; }
+.cover-bar {
+  height: 6px;
+  background: linear-gradient(90deg, var(--uec-azul), var(--uec-verde));
+  width: 100%;
+}
+.cover-inner {
+  padding: 36px 60px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cover-mid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cover-line {
+  width: 72px;
+  height: 4px;
+  background: var(--uec-verde);
+  border-radius: 2px;
+  margin: 16px 0;
+}
+.cover-title {
+  font-family: var(--ff-head);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  color: var(--uec-azul-oscuro);
+}
+.cover-sub {
+  font-family: var(--ff-head);
+  font-size: 15px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  margin-top: 14px;
+  max-width: 92%;
+}
+.cover-meta { margin-top: 16px; }
+.meta-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 14px;
+  padding: 3.5px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.meta-row:last-child { border-bottom: 0; }
+.meta-k {
+  font-family: var(--ff-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  padding-top: 4px;
+}
+.meta-v {
+  font-size: 13px;
+  color: var(--uec-azul-oscuro);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--ff-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--uec-azul);
+  border: 1px solid var(--uec-azul);
+  padding: 5px 12px;
+  border-radius: 3px;
+}
+.badges-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* === Encabezado de sección === */
+.ph-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 7px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--uec-azul);
+}
+.section-num {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--uec-azul);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* === Cards === */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 7px 9px;
+  margin-bottom: 4px;
+}
+.card--alt { background: var(--uec-azul-claro); border-color: #C8D3E6; }
+.card--evidence { background: var(--uec-verde-claro); border-color: #BFD8C9; }
+.card--accent { border-left: 3px solid var(--uec-azul); }
+.card--accent-green { border-left: 3px solid var(--uec-verde); }
+.card-title {
+  font-family: var(--ff-head);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--uec-azul-oscuro);
+  margin-bottom: 4px;
+}
+.card-body { font-size: 10px; color: var(--ink); line-height: 1.28; }
+
+/* === Highlights === */
+.highlight {
+  background: var(--uec-azul-claro);
+  border: 1px solid #C8D3E6;
+  border-left: 3px solid var(--uec-azul);
+  border-radius: 5px;
+  padding: 10px 13px;
+  margin: 9px 0;
+}
+.highlight--strong {
+  background: var(--uec-azul);
+  color: var(--white);
+  border-radius: 5px;
+  padding: 10px 13px;
+  margin: 9px 0;
+}
+.highlight--strong .card-title,
+.highlight--strong h3,
+.highlight--strong p,
+.highlight--strong b { color: var(--white); }
+
+/* === Tags === */
+.tag {
+  display: inline-block;
+  font-family: var(--ff-mono);
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--uec-azul);
+  background: var(--uec-azul-claro);
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-right: 3px;
+}
+.tag--solid { background: var(--uec-azul); color: var(--white); }
+.tag--out { background: transparent; border: 1px solid var(--border); color: var(--ink-muted); }
+.tag--green { background: var(--uec-verde-claro); color: var(--uec-verde); }
+
+/* === Tablas === */
+table.t {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.4px;
+  margin: 3px 0;
+}
+table.t th {
+  font-family: var(--ff-mono);
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--uec-azul);
+  text-align: left;
+  padding: 3px 6px;
+  border-bottom: 2px solid var(--uec-azul);
+}
+table.t td {
+  padding: 2px 5px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--ink);
+  vertical-align: top;
+  line-height: 1.18;
+}
+table.t tr:nth-child(even) td { background: #FAFAF8; }
+table.t td.b { color: var(--uec-azul-oscuro); font-weight: 500; }
+table.t td.tail { font-family: var(--ff-mono); font-size: 10px; color: var(--uec-azul); }
+
+/* === Grids === */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; }
+.g23 { display: grid; grid-template-columns: 2fr 3fr; gap: 11px; }
+.g32 { display: grid; grid-template-columns: 3fr 2fr; gap: 11px; }
+
+/* === Divisores === */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--uec-azul), var(--border), transparent);
+  margin: 11px 0;
+}
+.divider-sub { height: 1px; background: var(--border); margin: 9px 0; }
+
+/* === KPIs === */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+}
+.kpi {
+  text-align: center;
+  padding: 10px 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--white);
+}
+.kpi-v {
+  font-family: var(--ff-head);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--uec-azul);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.kpi-l {
+  font-family: var(--ff-mono);
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+/* === Equipo (fotos del personal — perfiles-equipo.template.md) === */
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 11px;
+}
+.team-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+}
+.team-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--border-soft);
+  margin: 0 auto 8px;
+  object-fit: cover;
+  border: 3px solid var(--uec-azul-claro);
+}
+.team-name {
+  font-family: var(--ff-head);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--uec-azul-oscuro);
+  margin-bottom: 2px;
+}
+.team-role {
+  font-family: var(--ff-mono);
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--uec-verde);
+  margin-bottom: 5px;
+}
+.team-bio { font-size: 9.5px; color: var(--ink-muted); line-height: 1.4; }
+
+/* === Print rules — Letter, sin márgenes adicionales del navegador === */
+@page {
+  size: Letter;
+  margin: 0.55in 0.6in;            /* márgenes reales en cada hoja impresa */
+}
+@media print {
+  html, body { background: var(--paper); }
+  /* Flujo continuo: las secciones ya no son páginas fijas; los márgenes
+     los aporta @page, así el contenido respira en cada salto de hoja. */
+  .page { box-shadow: none; margin: 0 0 0.14in; padding: 0; width: auto; }
+  .page-dark { padding: 0.3in; }   /* el bloque oscuro conserva aire interior */
+  .page-footer { display: none; }  /* en flujo continuo los pies por sección sobran */
+  tr, .card, .callout, figure, .kpi, .signature, .meta-row { break-inside: avoid; }
+  thead { display: table-header-group; }
+  h2, h3 { break-after: avoid; }
+  .cover { break-after: page; }    /* la portada cierra su(s) hoja(s); la carta abre fresca */
+}
+
+/* ===================================================================
+   PARCHE QA Capa 3 — clases pedidas por los agentes redactores que no
+   estaban en el CSS base. Se mapean a los tokens del proponente existentes
+   para garantizar render consistente en Chromium.
+   ================================================================== */
+
+/* Frase introductoria grande */
+.lead {
+  font-family: 'Source Serif Pro', 'Lora', Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.25;
+  color: var(--uec-azul-oscuro);
+  margin: 0 0 0.5em 0;
+  font-style: italic;
+}
+
+/* Cajas destacadas */
+.callout {
+  background: var(--uec-azul-claro);
+  border-left: 4px solid var(--uec-azul);
+  padding: 0.45em 0.65em;
+  margin: 0.4em 0;
+  border-radius: 0 4px 4px 0;
+}
+.callout.evidence { background: var(--uec-verde-claro); border-left-color: var(--uec-verde); }
+.callout.tech { background: rgba(34, 211, 238, 0.10); border-left-color: var(--tech-neon); }
+.page-dark .callout { background: rgba(255,255,255,0.06); border-left-color: var(--tech-neon); color: #EDEFF3; }
+.page-dark .callout.tech { background: rgba(34, 211, 238, 0.12); }
+
+/* KPIs en cabecera */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6em;
+  margin: 0.8em 0;
+}
+.kpi {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4em 0.55em;
+  background: var(--white);
+}
+.kpi-num { font-family: 'Source Serif Pro', Georgia, serif; font-size: 15pt; color: var(--uec-azul); font-weight: 700; line-height: 1.05; }
+.kpi-label { font-size: 8pt; color: var(--ink-muted); margin-top: 0.15em; text-transform: uppercase; letter-spacing: 0.04em; }
+.page-dark .kpi { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.18); }
+.page-dark .kpi-num { color: var(--tech-neon); }
+.page-dark .kpi-label { color: #D6DBE0; }
+
+/* Layouts */
+.cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6em; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+.cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5em; }
+.two-col { columns: 2; column-gap: 1.2em; }
+
+/* Tags / chips */
+.tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5pt;
+  padding: 0.1em 0.45em;
+  background: var(--uec-azul-claro);
+  color: var(--uec-azul);
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tag.warn, .tag-warn { background: #FFF4DA; color: #8A5A00; }
+.tag.ok, .tag-ok { background: var(--uec-verde-claro); color: var(--uec-verde); }
+.tag.tech, .tag-tech { background: rgba(34, 211, 238, 0.18); color: #0E7490; }
+.tag.out, .tag-out { background: #F2F2EE; color: var(--ink-muted); }
+
+/* Diagram placeholders */
+.diagram-placeholder {
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 1em;
+  background: var(--white);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5pt;
+  color: var(--ink-muted);
+  text-align: center;
+  margin: 0.6em 0;
+}
+.page-dark .diagram-placeholder { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.25); color: #C8CDD3; }
+
+/* Figuras (diagramas SVG inyectados por la fase de diagramación) */
+figure { margin: 0.7em 0; }
+figure img { width: 100%; height: auto; border-radius: 4px; }
+figcaption { font-size: 8.5pt; color: var(--ink-muted); margin-top: 0.2em; text-align: center; font-style: italic; }
+
+/* Firma */
+.signature {
+  margin-top: 2em;
+  padding-top: 0.8em;
+  border-top: 1px solid var(--border);
+  font-size: 10pt;
+}
+.signature .name, .name { font-weight: 600; color: var(--uec-azul-oscuro); }
+.signature .role, .role { color: var(--ink-muted); font-size: 9pt; }
+
+/* Cita y notas */
+.cite { font-size: 8.5pt; color: var(--ink-muted); }
+.fn { font-size: 8.5pt; color: var(--ink-muted); }
+.fn-num { font-size: 7.5pt; vertical-align: super; color: var(--uec-verde); }
+
+/* Páginas dark — defensa adicional contra tablas/listas con color invisible */
+.page-dark table th { background: var(--tech-neon); color: var(--tech-dark); }
+.page-dark table td { border-color: rgba(255,255,255,0.18); color: #E8EBEF; }
+.page-dark table tr:nth-child(even) td { background: rgba(255,255,255,0.04); }
+.page-dark ul li, .page-dark ol li, .page-dark p { color: #E8EBEF; }
+.page-dark strong { color: var(--tech-neon); }
+.page-dark .cite, .page-dark .fn, .page-dark .role { color: #B7BCC2; }
+
